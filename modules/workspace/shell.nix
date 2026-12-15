@@ -3,9 +3,12 @@
   ...
 }:
 {
-  flake.modules.darwin.base = {
-    programs.zsh.enableGlobalCompInit = false;
-  };
+  flake.modules.darwin.base =
+    { pkgs, ... }:
+    {
+      environment.shells = [ pkgs.zsh ];
+      programs.zsh.enableGlobalCompInit = false;
+    };
 
   flake.modules.homeManager.base =
     { pkgs, ... }:
@@ -18,7 +21,7 @@
         zsh = {
           enable = true;
           autosuggestion.enable = true;
-          syntaxHighlighting.enable = true;
+          fastSyntaxHighlighting.enable = true;
 
           history = {
             size = 50000;
