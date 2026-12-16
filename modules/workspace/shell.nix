@@ -3,12 +3,9 @@
   ...
 }:
 {
-  flake.modules.darwin.base =
-    { pkgs, ... }:
-    {
-      environment.shells = [ pkgs.zsh ];
-      programs.zsh.enableGlobalCompInit = false;
-    };
+  flake.modules.darwin.base = {
+    programs.zsh.enableGlobalCompInit = false;
+  };
 
   flake.modules.homeManager.base =
     { pkgs, ... }:
@@ -36,13 +33,27 @@
 
           initContent = ''
             zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+            setopt PROMPT_SUBST
+            _direnv_prompt() {
+              if [[ -n "$IN_NIX_SHELL" ]]; then
+                _direnv_badge='%F{cyan}[nix]%f '
+              elif [[ -n "$DIRENV_DIR" ]]; then
+                _direnv_badge='%F{green}[env]%f '
+              else
+                _direnv_badge=""
+              fi
+            }
+            autoload -Uz add-zsh-hook
+            add-zsh-hook precmd _direnv_prompt
+            PROMPT='$_direnv_badge'"$PROMPT"
           '';
         };
 
         direnv = {
           enable = true;
-          silent = true;
           enableGitIntegration = true;
+          config.global.hide_env_diff = true;
           nix-direnv = {
             enable = true;
             package = pkgs.lixPackageSets.stable.nix-direnv;
