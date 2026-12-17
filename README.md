@@ -6,8 +6,6 @@ Private identity (`hostname`, `username`, `git`, `sshConfig`) is pulled from `ni
 
 ## Install
 
-Requires Xcode CLT (`xcode-select --install`) and GitHub SSH access.
-
 ```sh
 # Install Lix (then open a new shell)
 curl -sSf -L https://install.lix.systems/lix | sh -s -- install
