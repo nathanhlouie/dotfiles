@@ -35,6 +35,7 @@ nh darwin switch [-u]
 ├── flake.nix
 ├── modules
 │   ├── apps
+│   │   ├── chrome.nix
 │   │   ├── firefox.nix
 │   │   └── rex.nix
 │   ├── flake

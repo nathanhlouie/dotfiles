@@ -35,11 +35,9 @@ in
           upgrade = true;
         };
 
-        # App-specific casks (firefox, rex-app) are declared alongside their configs in modules/apps/.
         casks = [
           "bitwarden"
           "discord"
-          "google-chrome"
           "raycast"
           "spotify"
           "steam"

@@ -119,8 +119,6 @@ in
   };
 
   flake.modules.homeManager.base = {
-    # nix-darwin does not write -currentHost defaults yet (nix-darwin#1207, #1721),
-    # which macOS requires alongside trackpad.Clicking for Tap to Click.
     targets.darwin.currentHostDefaults.NSGlobalDomain."com.apple.mouse.tapBehavior" = 1;
   };
 }
